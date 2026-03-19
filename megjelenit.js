@@ -6,9 +6,7 @@ export function adatlista(LISTA) {
   });
 }
 
-export function megjelenit(ulElem, adat = { nev, datum, resztvett }) {
-  //console.log(adat);
-
+export function megjelenit(ulElem, adat = (nev, datum, resztvett)) {
   let szoveg = `    <li><span>${adat.nev}</span>
                         <span>${adat.datum}</span>
                         <span>${adat.resztvett === true ? "✔️" : "❗"}</span>
@@ -17,16 +15,14 @@ export function megjelenit(ulElem, adat = { nev, datum, resztvett }) {
 }
 
 export function szuresek(lista) {
-  const szuresElemek = document.querySelectorAll("button");
-  szuresElemek.forEach(function (button) {
+  const szuresGombElemek = document.querySelectorAll("button");
+  szuresGombElemek.forEach(function (button) {
     button.addEventListener("click", function (event) {
-      console.log(event.target.innerText);
       let szurt = event.target.innerText;
       const szurtLista = lista.filter(function (a) {
         return a.resztvett === szurt;
       });
-      
-      adatlista(lista);
+      adatlista(szurtLista);
     });
   });
 }
